@@ -9,7 +9,28 @@ public class Fibonacci {
     private static final HashMap<Integer, Long> fibonacciRecurCache = new HashMap<>();
 
     private static long fibonacci(int n) {
-        return 0;
+        if (fibonacciCache.containsKey(n)) {
+            return fibonacciCache.get(n);
+        }
+        if (n == 0)  return 0;
+        if (n == 1)  return 1;
+
+        long fib1 = 0;
+        long fib2 = 1;
+        long fibN = 0;
+        for (int i = 2; i <=n; i++) {
+            if (fibonacciCache.containsKey(n)) {
+                fibN = fibonacciCache.get(n);
+            } else {
+                fibN = fib1 + fib2;
+                fibonacciCache.put(i, fibN);
+            }
+
+            fib1 = fib2;
+            fib2 = fibN;
+        }
+
+        return fibN;
     }
 
     private static long fibonacciRecur(int n) {
@@ -27,7 +48,7 @@ public class Fibonacci {
 
     public static void main() {
         int n = UserInput.readInt("Enter n to calculate nth Fibonacci number: ",
-                                  i -> i > 0,
+                                  i -> i >= 0,
                                   "Number must be >0!\n");
 
         long fib = fibonacci(n);
